@@ -129,6 +129,7 @@ sudo bash uninstall.sh --purge    # sozlama va hodisalarni ham o'chirish
 | Muammo | Yechim |
 |---|---|
 | "CyberSentinel ishlamayapti" | `sudo systemctl start cybersentinel`, sababi: `sudo journalctl -u cybersentinel -n 30` |
+| "cybersentinel: command not found" | `git pull && sudo bash install.sh` (1.0.1 versiyada tuzatilgan) |
 | "Root huquqi kerak" | buyruq oldiga `sudo` yozing |
 | Sozlamadan keyin ishga tushmayapti | `sudo cybersentinel check` xatoni ko'rsatadi |
 | Panel "Kalit noto'g'ri" deyapti | havolani qayta oling: `sudo cybersentinel panel` |
