@@ -8,6 +8,9 @@ if [[ -d /run/systemd/system ]]; then
 fi
 nft delete table inet cybersentinel 2>/dev/null || true
 rm -f /etc/systemd/system/cybersentinel.service /usr/local/bin/cybersentinel
+if [[ -L /usr/bin/cybersentinel ]]; then
+  rm -f /usr/bin/cybersentinel
+fi
 rm -rf /opt/cybersentinel
 if [[ -d /run/systemd/system ]]; then
   systemctl daemon-reload

@@ -6,6 +6,7 @@ cd "$(dirname "$0")"
 APP=/opt/cybersentinel
 CONF=/etc/cybersentinel/cybersentinel.conf
 BIN=/usr/local/bin/cybersentinel
+LINK=/usr/bin/cybersentinel
 UNIT=/etc/systemd/system/cybersentinel.service
 
 say() { printf '\033[33m%s\033[0m\n' "$*"; }
@@ -45,6 +46,11 @@ cat >"$BIN" <<'EOF'
 exec python3 -I -B -c 'import sys; sys.path.insert(0, "/opt/cybersentinel"); from cybersentinel.cli import main; sys.exit(main())' "$@"
 EOF
 chmod 755 "$BIN"
+# Ba'zi tizimlarda sudo /usr/local/bin papkasini qidirmaydi (sudoers: secure_path).
+if [[ -L $LINK || ! -e $LINK ]]; then
+  ln -sfn "$BIN" "$LINK"
+fi
+command -v cybersentinel >/dev/null || die "cybersentinel buyrug'i PATH ichida topilmadi, to'liq yo'li: $BIN"
 
 install -d -m 700 "$(dirname "$CONF")"
 if [[ -f $CONF ]]; then
